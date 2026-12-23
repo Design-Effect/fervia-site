@@ -151,6 +151,23 @@
     e.preventDefault(); haut.scrollIntoView({ block: 'start' }); document.getElementById('courriel').focus({ preventScroll: true });
   });
 
+  /* Le film : rien ne se charge avant le toucher, il part avec le son, et à la fin l'affiche revient avec « M'inscrire » (un lien vers le
+     formulaire, pris par la ligne au-dessus). Sans script, les commandes du navigateur suffisent. */
+  const cadre = document.querySelector('.film');
+  const film = cadre.querySelector('video');
+  const lire = cadre.querySelector('.film-lire');
+  const fin = cadre.querySelector('.film-fin');
+  const jouer = () => { lire.hidden = true; fin.hidden = true; film.controls = true; film.focus({ preventScroll: true }); film.play().catch(() => {}); };
+  film.controls = false; lire.hidden = false;
+  lire.addEventListener('click', jouer);
+  fin.querySelector('button').addEventListener('click', jouer);
+  film.addEventListener('ended', () => {
+    const ici = cadre.contains(document.activeElement);   // quelqu'un qui écrit son adresse n'est pas dérangé
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (film.webkitDisplayingFullscreen) film.webkitExitFullscreen();
+    film.controls = false; film.load(); fin.hidden = false;
+    if (ici) fin.querySelector('a').focus({ preventScroll: true });
+  });
+
   /* Le retour du lien de confirmation : https://fervia.be/boustane/?confirme=1 */
   if (new URLSearchParams(location.search).has('confirme')) {
     for (const c of cartes) c.confirmer();

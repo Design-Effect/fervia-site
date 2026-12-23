@@ -104,6 +104,26 @@ input[type="email"][aria-invalid] { border-color: var(--grenade); }
 .partage { margin-top: 18px; padding-top: 16px; border-top: 1.5px solid var(--filet); }
 .copie { overflow-wrap: anywhere; }
 
+/* le film : une affiche fixe, un toucher pour le voir avec le son, et le fichier n'est demandé qu'à ce moment */
+.bloc-film { padding-bottom: 0; }
+.paire-film { grid-template-areas: "dit" "film" "texte"; justify-items: center; }
+.film-dit { grid-area: dit; justify-self: stretch; }
+.film { grid-area: film; position: relative; width: min(100% - 13px, 340px); margin: 6px 0; border-radius: 14px; box-shadow: 0 0 0 2px var(--filet-or), 0 0 0 5px var(--blanc), 0 0 0 6.5px var(--filet-or); }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 14px; background: var(--emeraude); }
+/* tout le cadre lance le film ; la pastille est posée dans le ciel de l'affiche, elle ne cache ni le nom ni la famille */
+.film-lire { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; touch-action: manipulation; }
+.film-lire:focus-visible { outline-offset: 10px; border-radius: 14px; }
+.film .bouton { width: max-content; min-width: 188px; min-height: 48px; gap: 12px; margin: 0; font-size: 18px; }
+.film-lire .bouton { position: absolute; left: 50%; top: 27.5%; transform: translateX(-50%); }
+.film-lire:active .bouton { transform: translate(-50%, 3px); box-shadow: 0 1px 0 var(--or-fonce); }
+@media (hover: hover) { .film-lire:hover .bouton { background: #FFC95A; } }
+.film-fin { position: absolute; left: 0; right: 0; top: 27.5%; display: flex; flex-direction: column; align-items: center; gap: 12px; transition: opacity .25s ease-out, transform .25s cubic-bezier(.23, 1, .32, 1); }
+@starting-style { .film-fin { opacity: 0; transform: translateY(8px); } }
+.film-fin .lien { min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--chaux); }
+.film-texte { grid-area: texte; justify-self: stretch; margin-top: 0; }
+.film-texte details p { padding-bottom: 12px; font-size: 16.5px; }
+.film-texte details p:last-child { padding-bottom: 18px; }
+
 /* la suite */
 .bloc { max-width: 1080px; margin: 0 auto; padding: 48px var(--bord); }
 .portes { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 14px; margin-top: 24px; }
@@ -153,6 +173,14 @@ input[type="email"][aria-invalid] { border-color: var(--grenade); }
 .pied-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; margin-top: 6px; }
 .pied-liens a { display: inline-flex; align-items: center; min-height: 44px; }
 
+/* sur un 360, quelques pixels repris dans la carte du haut : son bouton tient dans un écran de 740 de haut, sans rien déplacer au-dessus */
+@media (max-width: 389px) {
+  .accueil .carte { padding-top: 10px; }
+  .accueil .formulaire h2 { margin-bottom: 5px; }
+  .accueil .champ + .champ { margin-top: 8px; }
+  .accueil .essai { padding: 6px 12px 8px; }
+  .accueil .promesse, .accueil .formulaire > .bouton { margin-top: 8px; }
+}
 @media (min-width: 390px) {
   .dit h1 { font-size: 28px; }
   .dit p { font-size: 17px; }
@@ -179,6 +207,10 @@ input[type="email"][aria-invalid] { border-color: var(--grenade); }
   .accueil .arbre { display: block; position: absolute; bottom: 120px; width: auto; max-width: none; height: 400px; }
   .accueil .arbre-gauche { left: -340px; } .accueil .arbre-droite { right: -345px; }
   .bloc { padding: 84px var(--bord); } .bloc-test { padding-top: 0; }
+  .bloc-film { padding-bottom: 0; }
+  .paire-film { grid-template: "dit film" auto "texte film" auto / 1fr 1fr; align-content: center; row-gap: 28px; }
+  .film-dit { align-self: end; } .film-texte { align-self: start; }
+  .film { width: min(340px, 48vh); min-width: 300px; }
   .portes { margin-top: 34px; } .portes h3 { font-size: 22px; } .portes p { font-size: 18px; }
   .paire { grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
   .bande .paire { padding: 56px var(--bord); }
@@ -195,7 +227,7 @@ input[type="email"][aria-invalid] { border-color: var(--grenade); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .merci .fruits img { animation: none; }
-  .bouton, .questions summary::after { transition: none; }
+  .bouton, .questions summary::after, .film-fin { transition: none; }
 }
 
 /* la page « Vos données » */
