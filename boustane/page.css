@@ -114,10 +114,10 @@ input[type="email"][aria-invalid] { border-color: var(--grenade); }
 .film-lire { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; touch-action: manipulation; }
 .film-lire:focus-visible { outline-offset: 10px; border-radius: 14px; }
 .film .bouton { width: max-content; min-width: 188px; min-height: 48px; gap: 12px; margin: 0; font-size: 18px; }
-.film-lire .bouton { position: absolute; left: 50%; top: 27.5%; transform: translateX(-50%); }
+.film-lire .bouton { position: absolute; left: 50%; top: 32%; transform: translateX(-50%); }
 .film-lire:active .bouton { transform: translate(-50%, 3px); box-shadow: 0 1px 0 var(--or-fonce); }
 @media (hover: hover) { .film-lire:hover .bouton { background: #FFC95A; } }
-.film-fin { position: absolute; left: 0; right: 0; top: 27.5%; display: flex; flex-direction: column; align-items: center; gap: 12px; transition: opacity .25s ease-out, transform .25s cubic-bezier(.23, 1, .32, 1); }
+.film-fin { position: absolute; left: 0; right: 0; top: 32%; display: flex; flex-direction: column; align-items: center; gap: 12px; transition: opacity .25s ease-out, transform .25s cubic-bezier(.23, 1, .32, 1); }
 @starting-style { .film-fin { opacity: 0; transform: translateY(8px); } }
 .film-fin .lien { min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--chaux); }
 .film-texte { grid-area: texte; justify-self: stretch; margin-top: 0; }
