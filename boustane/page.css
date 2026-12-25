@@ -120,9 +120,11 @@ input[type="email"][aria-invalid] { border-color: var(--grenade); }
 .film-fin { position: absolute; left: 0; right: 0; top: 32%; display: flex; flex-direction: column; align-items: center; gap: 12px; transition: opacity .25s ease-out, transform .25s cubic-bezier(.23, 1, .32, 1); }
 @starting-style { .film-fin { opacity: 0; transform: translateY(8px); } }
 .film-fin .lien { min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--chaux); }
-.film-texte { grid-area: texte; justify-self: stretch; margin-top: 0; }
-.film-texte details p { padding-bottom: 12px; font-size: 16.5px; }
-.film-texte details p:last-child { padding-bottom: 18px; }
+.film-texte { grid-area: texte; justify-self: stretch; margin-top: 18px; }
+.film-texte h3 { font-size: 24px; line-height: 1.15; text-wrap: balance; }
+.film-texte p { margin-top: 12px; font-size: 17.5px; line-height: 1.45; }
+.film-texte .film-fort { font-weight: 700; }
+.film-texte .bouton { margin-top: 20px; }
 
 /* la suite */
 .bloc { max-width: 1080px; margin: 0 auto; padding: 48px var(--bord); }
