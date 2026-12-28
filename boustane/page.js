@@ -121,6 +121,7 @@
     /* Le téléphone qui ouvre la page est coché d'avance : un geste de moins, visible, et qui se change. */
     const ici = /Android/i.test(navigator.userAgent) ? 'Android' : /iPhone/i.test(navigator.userAgent) ? 'iPhone' : '';
     if (ici) forme.querySelector(`[value="${ici}"]`).checked = true;
+    notes();   // la page des testeurs arrive avec le test déjà demandé (testeurs/index.html)
 
     return {
       remercier(adresse, testeur) { forme.hidden = true; merci.hidden = false; $('.merci-adresse').textContent = adresse; $('.merci-test').hidden = !testeur; },
@@ -136,17 +137,19 @@
     };
   };
 
-  /* Le second formulaire est une copie du premier : un seul texte, un seul réglage. */
+  /* Le second formulaire est une copie du premier : un seul texte, un seul réglage. La page des testeurs n'en a qu'un, sans film ni bouton « tester ». */
   const haut = document.getElementById('inscription');
   const bas = document.getElementById('inscription-bas');
-  bas.replaceChildren(...[...haut.children].map((e) => e.cloneNode(true)));
-  for (const e of bas.querySelectorAll('[id]')) e.id += '-bas';
-  for (const a of ['for', 'aria-describedby']) for (const e of bas.querySelectorAll(`[${a}]`)) e.setAttribute(a, e.getAttribute(a).split(' ').map((x) => `${x}-bas`).join(' '));
-  bas.querySelector('.formulaire h2').remove(); bas.querySelector('.fruits').remove(); bas.querySelector('.signe').remove();
-  for (const e of bas.querySelectorAll('.merci-titre')) e.outerHTML = e.outerHTML.replace(/h2/g, 'h3');
+  if (bas) {
+    bas.replaceChildren(...[...haut.children].map((e) => e.cloneNode(true)));
+    for (const e of bas.querySelectorAll('[id]')) e.id += '-bas';
+    for (const a of ['for', 'aria-describedby']) for (const e of bas.querySelectorAll(`[${a}]`)) e.setAttribute(a, e.getAttribute(a).split(' ').map((x) => `${x}-bas`).join(' '));
+    bas.querySelector('.formulaire h2').remove(); bas.querySelector('.fruits').remove(); bas.querySelector('.signe').remove();
+    for (const e of bas.querySelectorAll('.merci-titre')) e.outerHTML = e.outerHTML.replace(/h2/g, 'h3');
+  }
 
-  const cartes = [monter(haut), monter(bas)];
-  document.querySelector('[data-geste="tester"]').addEventListener('click', () => { cartes[0].vouloirTester(); });
+  const cartes = [haut, bas].filter(Boolean).map(monter);
+  document.querySelector('[data-geste="tester"]')?.addEventListener('click', () => { cartes[0].vouloirTester(); });
   for (const lien of document.querySelectorAll('a[href="#inscription"]')) lien.addEventListener('click', (e) => {
     e.preventDefault(); haut.scrollIntoView({ block: 'start' }); document.getElementById('courriel').focus({ preventScroll: true });
   });
@@ -154,19 +157,21 @@
   /* Le film : rien ne se charge avant le toucher, il part avec le son, et à la fin l'affiche revient avec « M'inscrire » (un lien vers le
      formulaire, pris par la ligne au-dessus). Sans script, les commandes du navigateur suffisent. */
   const cadre = document.querySelector('.film');
-  const film = cadre.querySelector('video');
-  const lire = cadre.querySelector('.film-lire');
-  const fin = cadre.querySelector('.film-fin');
-  const jouer = () => { lire.hidden = true; fin.hidden = true; film.controls = true; film.focus({ preventScroll: true }); film.play().catch(() => {}); };
-  film.controls = false; lire.hidden = false;
-  lire.addEventListener('click', jouer);
-  fin.querySelector('button').addEventListener('click', jouer);
-  film.addEventListener('ended', () => {
-    const ici = cadre.contains(document.activeElement);   // quelqu'un qui écrit son adresse n'est pas dérangé
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (film.webkitDisplayingFullscreen) film.webkitExitFullscreen();
-    film.controls = false; film.load(); fin.hidden = false;
-    if (ici) fin.querySelector('a').focus({ preventScroll: true });
-  });
+  if (cadre) {
+    const film = cadre.querySelector('video');
+    const lire = cadre.querySelector('.film-lire');
+    const fin = cadre.querySelector('.film-fin');
+    const jouer = () => { lire.hidden = true; fin.hidden = true; film.controls = true; film.focus({ preventScroll: true }); film.play().catch(() => {}); };
+    film.controls = false; lire.hidden = false;
+    lire.addEventListener('click', jouer);
+    fin.querySelector('button').addEventListener('click', jouer);
+    film.addEventListener('ended', () => {
+      const ici = cadre.contains(document.activeElement);   // quelqu'un qui écrit son adresse n'est pas dérangé
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (film.webkitDisplayingFullscreen) film.webkitExitFullscreen();
+      film.controls = false; film.load(); fin.hidden = false;
+      if (ici) fin.querySelector('a').focus({ preventScroll: true });
+    });
+  }
 
   /* Le retour du lien de confirmation : https://fervia.be/boustane/?confirme=1 */
   if (new URLSearchParams(location.search).has('confirme')) {
