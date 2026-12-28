@@ -254,6 +254,7 @@ input[type="email"][aria-invalid] { border-color: var(--grenade); }
 .lecture { max-width: 720px; margin: 0 auto; padding: 30px var(--bord) 48px; }
 .lecture h1 { font-size: 32px; margin-bottom: 14px; }
 .lecture h2 { font-size: 23px; margin-top: 34px; }
+.lecture h3 { margin-top: 24px; }
 .lecture p { margin-top: 10px; }
 .points { display: grid; gap: 8px; margin-top: 10px; }
 .points li { position: relative; padding-left: 24px; }
