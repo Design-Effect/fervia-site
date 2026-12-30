@@ -97,7 +97,7 @@
       const faute = juger(); dire('courriel', faute); dire('telephone', telephone() ? '' : 'Choisissez Android ou iPhone.');
       if (faute) { courriel.focus(); return; }
       if (!telephone()) { forme.elements.BT_TELEPHONE[0].focus(); return; }
-      const encore = 'Votre adresse est toujours là : réessayez dans un instant, ou envoyez-la-nous par e‑mail.';
+      const encore = 'Votre adresse est toujours là : réessayez dans un instant, ou envoyez-la-moi par e‑mail.';
       // le piège à robots est rempli, ou le réglage manque : on ne fait jamais semblant d'avoir inscrit quelqu'un
       if (forme.elements.email_address_check.value || !/^https?:\/\//.test(forme.getAttribute('action'))) { panne(encore); return; }
       if (navigator.onLine === false) { panne('Votre téléphone semble hors connexion. Votre adresse est toujours là : réessayez une fois le réseau revenu.'); return; }
@@ -128,7 +128,7 @@
       confirmer() {
         forme.hidden = true; merci.hidden = false;
         $('.merci-titre').textContent = 'C’est confirmé, merci.';
-        $('.merci-dit').textContent = 'Vous êtes sur la liste. Si vous avez demandé le test, le lien arrivera dès son ouverture. Et nous vous écrirons à la sortie de Boustane.';
+        $('.merci-dit').textContent = 'Vous êtes sur la liste. Si vous avez demandé le test, le lien arrivera dès son ouverture. Et je vous écrirai à la sortie de Boustane.';
         $('.merci-suite').hidden = true;
         $('.partage h3').textContent = 'Vous connaissez quelqu’un à qui cela plairait\u00a0?';
       },
