@@ -335,8 +335,8 @@ input[type="email"]::placeholder { color: #59574e; }
 .bouton:active, .choix:active span { transform: translateY(2px); box-shadow: none; }
 .film-lire:active .bouton { transform: translate(-50%,2px); box-shadow: none; }
 .bouton:disabled { filter: grayscale(.6); }
-.lien, .pied-source a, .lecture a { display: inline-flex; min-height: 44px; align-items: center; }
-.accord a, .questions a { display: inline; padding: 12px 0; }
+.pied-source a { display: inline-flex; min-height: 44px; align-items: center; }
+.lien, .accord a, .questions a, .lecture p a:not(.bouton), .lecture li a { display: inline; padding: 12px 0; }
 .accord a, .questions a { font-weight: 700; }
 .carte:focus-visible, .merci-titre:focus-visible, :focus-visible { outline: 3px solid #163f9a; outline-offset: 4px; }
 .film { width: 94%; max-width: 340px; }
