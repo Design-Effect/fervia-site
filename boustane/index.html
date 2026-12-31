@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Une famille de dos, à la porte d’un verger, entre cinq fruits souriants, sous le nom Boustane.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#A9DCEC">
+<meta name="theme-color" content="#F5CD89">
 <meta name="color-scheme" content="light">
 <!-- Rien ne vient d'ailleurs : ni police, ni script, ni mesure d'audience. La page ne parle qu'à l'adresse du formulaire. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https:; form-action https: mailto:; base-uri 'none'">
@@ -34,7 +34,7 @@
 
 <header class="accueil">
   <div class="scene">
-    <div class="decor" aria-hidden="true"></div>
+
     <p class="marque"><img src="icone.png" alt="" width="44" height="44"><span>Boustane</span></p>
     <div class="dit">
       <h1>Le jardin des familles musulmanes</h1>
@@ -45,8 +45,7 @@
       <img src="images/accueil-peint-660.webp" srcset="images/accueil-peint-340.webp 340w, images/accueil-peint-660.webp 660w" sizes="(min-width: 900px) 300px, 34vw" width="660" height="1428" fetchpriority="high"
         alt="L’accueil de Boustane pour un enfant : un héros en forme de datte sous une grande arche, un épisode à lancer, puis trois portes, Jeux, Arabe et Coran.">
     </div>
-    <img class="arbre arbre-gauche" src="images/figuier.webp" alt="" width="651" height="600" loading="lazy">
-    <img class="arbre arbre-droite" src="images/grenadier.webp" alt="" width="584" height="600" loading="lazy">
+
 
     <section class="carte" id="inscription" aria-labelledby="titre-inscription" tabindex="-1">
       <!--
@@ -87,7 +86,11 @@
         <p class="accord">En vous inscrivant, vous acceptez ces e‑mails. Un lien au bas de chacun permet de vous désinscrire. Inscription réservée aux adultes. <span class="signe">Boustane est créée en Belgique par Fervia.</span> <a href="vos-donnees/">Ce que je fais de votre adresse</a></p>
       </form>
       <div class="merci" hidden>
-        <div class="fruits" aria-hidden="true"><img src="images/rouma.svg" alt="" width="60" height="68" loading="lazy"><img src="images/zaytouna.svg" alt="" width="42" height="66" loading="lazy"><img src="images/tamra.svg" alt="" width="54" height="92" loading="lazy"><img src="images/tina.svg" alt="" width="52" height="69" loading="lazy"><img src="images/anab.svg" alt="" width="58" height="67" loading="lazy"></div>
+        <div class="fruits" aria-hidden="true">
+          <img src="images/peint/serie-rouma.webp" alt="" loading="lazy">
+          <img src="images/peint/serie-tamra.webp" alt="" loading="lazy">
+          <img src="images/peint/serie-tina.webp" alt="" loading="lazy">
+        </div>
         <h2 class="merci-titre" tabindex="-1">C’est fait, vous êtes inscrit</h2>
         <p class="merci-dit">Un e‑mail vient de partir à <strong class="merci-adresse"></strong> pour vous souhaiter la bienvenue. Vous êtes membre fondateur&nbsp;: à la sortie, Boustane sera à 19&nbsp;€ pour vous.</p>
         <p class="merci-test" hidden>S’il reste une place pour le test, votre lien arrivera à cette même adresse, dès son ouverture. Sinon, je vous écrirai si quelqu’un se désiste.</p>
@@ -131,10 +134,19 @@
   <section class="bloc" aria-labelledby="t-contenu">
     <h2 id="t-contenu">Ce que vous y trouvez</h2>
     <ul class="portes">
-      <li><span class="niche niche-heros"><img src="images/peint/serie-rouma.webp" width="354" height="398" loading="lazy" alt="Une héroïne des dessins animés : une grenade toute ronde, qui sourit."></span><h3>Des dessins animés</h3><p>Des épisodes d’environ deux minutes, dont les héros sont des fruits.</p></li>
+      <li><span class="niche niche-heros"><img class="fond-jardin" src="images/peint/jardin-jour.webp" loading="lazy" alt=""><img src="images/peint/serie-rouma.webp" width="354" height="398" loading="lazy" alt="Une héroïne des dessins animés : une grenade toute ronde, qui sourit."></span><h3>Des dessins animés</h3><p>Des épisodes d’environ deux minutes, dont les héros sont des fruits.</p></li>
       <li><span class="niche"><img src="images/peint/v-balance.webp" width="300" height="576" loading="lazy" alt="Un jeu : une balance de marchand, des fruits sur les plateaux, des poids de laiton sur la table."></span><h3>Des jeux et des puzzles</h3><p>Trouver le bon poids au marché, faire pousser un verger, tenir sa boutique.</p></li>
       <li><span class="niche"><img src="images/ecrire-peint.webp" width="600" height="1298" loading="lazy" alt="Écrire : une grande ardoise au cadre de bois, et le premier trait d’une lettre à suivre du doigt."></span><h3>L’arabe</h3><p>Les 28&nbsp;lettres à écouter et à tracer du doigt, puis des premiers mots en images.</p></li>
       <li><span class="niche"><img src="images/coran-peint.webp" width="600" height="1298" loading="lazy" alt="Le Coran ouvert à la première page, la Fâtiha, posé sur un pupitre de bois."></span><h3>Le Coran</h3><p>Le Coran entier à lire, et de courtes sourates à apprendre verset par verset.</p></li>
+    </ul>
+  </section>
+
+  <section class="bloc apprentissage" aria-label="L’arabe en images">
+    <ul class="livres" tabindex="0" aria-label="L’arabe en images">
+      <li><figure><img class="vue" src="images/lire-peint.webp" width="600" height="1298" loading="lazy" alt="Une bibliothèque de premiers textes et de petits dialogues en arabe."><figcaption><strong>Lire</strong>Choisir son premier livre.</figcaption></figure></li>
+      <li><figure><img class="vue" src="images/histoire-peint.webp" width="600" height="1298" loading="lazy" alt="À la boulangerie, une histoire illustrée avec les répliques à écouter en arabe."><figcaption><strong>À la boulangerie</strong>Écouter le dialogue.</figcaption></figure></li>
+      <li><figure><img class="vue" src="images/trouver-peint.webp" width="600" height="1298" loading="lazy" alt="Quatre lettres arabes sur des ardoises et un bouton pour écouter la lettre à trouver."><figcaption><strong>Trouver</strong>Reconnaître la lettre entendue.</figcaption></figure></li>
+      <li><figure><img class="vue" src="images/ecrire-peint.webp" width="600" height="1298" loading="lazy" alt="Le modèle de la lettre arabe et son tracé sur l’ardoise."><figcaption><strong>Écrire</strong>Tracer la lettre du doigt.</figcaption></figure></li>
     </ul>
   </section>
 
@@ -143,7 +155,7 @@
       <h2 id="t-echoppe">Mon échoppe, du champ à l’étal</h2>
       <p>Semer, soigner les bêtes, servir ses clients, puis fermer à la nuit&nbsp;: une journée entière se joue ici. Le jeu suit l’âge de l’enfant, et les adultes ont leur propre partie.</p>
       <!-- Quatre écrans du jeu, à faire glisser au doigt ; dès 720 px ils tiennent sur une ligne. Refaits par echoppe.mjs puis images.py --neuves (dépôt de l'atelier). -->
-      <ul class="suite">
+      <ul class="suite" tabindex="0" aria-labelledby="t-echoppe">
         <li><img class="vue" src="images/echoppe-etal.webp" width="600" height="1000" loading="lazy" alt="L’étal vu de près, sous un auvent rayé : une fillette au chapeau de paille montre la balance, deux clientes attendent, le cageot est plein de légumes."><h3>L’étal</h3><p>Une cliente demande trois aubergines&nbsp;: à vous de peser juste.</p></li>
         <li><img class="vue" src="images/echoppe-champ.webp" width="600" height="1000" loading="lazy" alt="Le champ devant l’échoppe : carottes et tomates mûres, aubergines en fleur, fraisiers, un puits et une charrette."><h3>Le champ</h3><p>Semer, arroser, et cueillir ce qui est mûr.</p></li>
         <li><img class="vue" src="images/echoppe-cour.webp" width="600" height="1000" loading="lazy" alt="La cour des bêtes : poules, chèvres, moutons, une vache et un cheval, un puits plein et une ruche."><h3>La cour</h3><p>Nourrir les bêtes, puis ramasser les œufs, le lait et la laine.</p></li>
@@ -214,13 +226,14 @@
 
   <section class="verger" aria-labelledby="t-fin">
     <div class="verger-scene" aria-hidden="true">
-      <img class="soleil" src="images/soleil.svg" alt="" width="150" height="150" loading="lazy">
-      <img class="cerf-volant" src="images/cerf-volant.svg" alt="" width="58" height="90" loading="lazy">
-      <img class="arbre arbre-gauche" src="images/figuier.webp" alt="" width="651" height="600" loading="lazy">
-      <img class="arbre arbre-droite" src="images/grenadier.webp" alt="" width="584" height="600" loading="lazy">
+      <img src="images/peint/jardin-jour.webp" alt="" loading="lazy">
     </div>
     <h2 id="t-fin">Je vous préviens&nbsp;?</h2>
-    <div class="fruits" aria-hidden="true"><img src="images/rouma.svg" alt="" width="60" height="68" loading="lazy"><img src="images/zaytouna.svg" alt="" width="42" height="66" loading="lazy"><img src="images/tamra.svg" alt="" width="54" height="92" loading="lazy"><img src="images/tina.svg" alt="" width="52" height="69" loading="lazy"><img src="images/anab.svg" alt="" width="58" height="67" loading="lazy"></div>
+    <div class="fruits" aria-hidden="true">
+      <img src="images/peint/serie-rouma.webp" alt="" loading="lazy">
+      <img src="images/peint/serie-tamra.webp" alt="" loading="lazy">
+      <img src="images/peint/serie-tina.webp" alt="" loading="lazy">
+    </div>
     <div class="carte" id="inscription-bas"><p><a class="bouton" href="#inscription"><span>Je m’inscris</span></a></p></div>
   </section>
 </main>
