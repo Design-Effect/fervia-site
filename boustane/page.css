@@ -303,7 +303,9 @@ input[type="email"][aria-invalid] { border-color: var(--grenade); }
 input[type="email"] { border-color: #866432; background: #fffdfa; box-shadow: inset 0 2px 4px #7338061c; }
 input[type="email"]::placeholder { color: #59574e; }
 .essai { background: #f8e6ba; box-shadow: inset 0 0 0 1px #bd8a3c; }
+/* Le bouton : deux bouts et un milieu qui passe un peu dessous (--capot) ; en border-image, un trait clair se voyait aux joints. */
 .bouton, .choix span, .bouton:hover:not(:disabled), .film-lire:hover .bouton {
+  --capot: 25px;
   border: 0 solid transparent;
   border-radius: 32px;
   background: transparent;
@@ -311,8 +313,7 @@ input[type="email"]::placeholder { color: #59574e; }
   filter: drop-shadow(0 3px 3px #5c310e4d);
 }
 .bouton, .bouton:hover:not(:disabled), .choix input:checked + span {
-  border-image: url("images/peint/b-vert.webp") 0 67 fill / 0 28px stretch;
-  background-color: transparent;
+  background: url("images/peint/b-vert-g.webp") left / auto 100% no-repeat, url("images/peint/b-vert-d.webp") right / auto 100% no-repeat, url("images/peint/b-vert-m.webp") center / calc(100% - 2 * var(--capot)) 100% no-repeat;
   color: #fffbf1;
 }
 .choix span {
@@ -320,19 +321,22 @@ input[type="email"]::placeholder { color: #59574e; }
   gap: 7px;
   padding: 6px 8px;
   font-size: 16px;
-  border-image: url("images/peint/b-ivoire.webp") 0 67 fill / 0 24px stretch;
+  --capot: 20px;
+  background: url("images/peint/b-ivoire-g.webp") left / auto 100% no-repeat, url("images/peint/b-ivoire-d.webp") right / auto 100% no-repeat, url("images/peint/b-ivoire-m.webp") center / calc(100% - 2 * var(--capot)) 100% no-repeat;
 }
 .choix span::before { width: 14px; height: 14px; flex: none; }
 .choix input { z-index: 1; top: 0; left: 0; }
 .case input { z-index: 1; top: 0; left: 0; }
 .film-lire .bouton, .film-lire:hover .bouton, .film-lire .bouton:hover:not(:disabled) {
-  border-image: url("images/peint/b-or.webp") 0 67 fill / 0 24px stretch;
+  --capot: 21px;
+  background: url("images/peint/b-or-g.webp") left / auto 100% no-repeat, url("images/peint/b-or-d.webp") right / auto 100% no-repeat, url("images/peint/b-or-m.webp") center / calc(100% - 2 * var(--capot)) 100% no-repeat;
   color: #10261f;
 }
 .bouton:active, .choix:active span { transform: translateY(2px); box-shadow: none; }
 .film-lire:active .bouton { transform: translate(-50%,2px); box-shadow: none; }
 .bouton:disabled { filter: grayscale(.6); }
-.lien, .accord a, .pied-source a, .questions a, .lecture a { display: inline-flex; min-height: 44px; align-items: center; }
+.lien, .pied-source a, .lecture a { display: inline-flex; min-height: 44px; align-items: center; }
+.accord a, .questions a { display: inline; padding: 12px 0; }
 .accord a, .questions a { font-weight: 700; }
 .carte:focus-visible, .merci-titre:focus-visible, :focus-visible { outline: 3px solid #163f9a; outline-offset: 4px; }
 .film { width: 94%; max-width: 340px; }
@@ -402,7 +406,8 @@ input[type="email"]::placeholder { color: #59574e; }
   border-radius: 0;
   filter: drop-shadow(0 5px 3px #54280b66);
 }
-.portes li:nth-child(3) img { object-position: center 60%; }
+.niche-ardoise::before { background: #e6b665 url("images/peint/mur-jour.webp") center 60% / cover; box-shadow: none; }
+.portes .niche-ardoise img { left: 23.5%; top: 34%; width: 53%; height: 55%; object-fit: contain; object-position: center bottom; border-radius: 0; filter: drop-shadow(0 4px 3px #54280b66); }
 .portes li:last-child .niche img {
   top: 19%;
   left: 24%;
@@ -507,7 +512,8 @@ input[type="email"]::placeholder { color: #59574e; }
 .verger .fruits img { zoom: 1; height: 112px; }
 .verger .fruits img:nth-child(2) { height: 144px; }
 .verger .carte { padding: 9px; }
-.verger .bouton { margin: 0; }
+.verger .carte > p .bouton { margin: 0; }
+.verger .formulaire > .bouton { margin-top: 12px; }
 .pied { border-top: 4px double #eec275; }
 .pied-source { opacity: 1; }
 .entete { background: #f5cd89 url("images/peint/mur-jour.webp") center 15% / cover; }
@@ -565,7 +571,7 @@ input[type="email"]::placeholder { color: #59574e; }
   .accueil .case { margin-top: 8px; padding: 6px 9px; background: #f8e6ba; border-radius: 12px; font-size: 16px; }
   .accueil .essai-dit { order: 1; margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: #f8e6ba; }
   .accueil .accord { order: 2; }
-  .accueil .formulaire > .bouton { min-height: 50px; }
+  .accueil .formulaire > .bouton { min-height: 50px; --capot: 22px; }
   .accueil .promesse { margin-top: 7px; font-size: 15px; }
   .accueil .champ > label, .accueil legend { margin-bottom: 2px; }
   .accueil input[type="email"], .accueil .choix span { height: 46px; min-height: 46px; }
