@@ -407,7 +407,7 @@ input[type="email"]::placeholder { color: #59574e; }
   filter: drop-shadow(0 5px 3px #54280b66);
 }
 .niche-ardoise::before { background: #e6b665 url("images/peint/mur-jour.webp") center 60% / cover; box-shadow: none; }
-.portes .niche-ardoise img { left: 23.5%; top: 34%; width: 53%; height: 55%; object-fit: contain; object-position: center bottom; border-radius: 0; filter: drop-shadow(0 4px 3px #54280b66); }
+.portes .niche-ardoise img { left: 28.5%; top: 40%; width: 43%; height: 48%; object-fit: contain; object-position: center bottom; border-radius: 0; filter: drop-shadow(0 4px 3px #54280b66); }
 .portes li:last-child .niche img {
   top: 19%;
   left: 24%;
