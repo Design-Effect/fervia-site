@@ -4,7 +4,7 @@
   'use strict';
   const PAGE = document.querySelector('link[rel="canonical"]').href;
   const SECOURS = 'contact@fervia.be';
-  const PARTAGE = `As-salamou alaykoum,\nje viens de m’inscrire pour Boustane, le jardin des familles musulmanes : une application avec des dessins animés, des jeux, l’arabe et le Coran, sans publicité ni musique, pour les enfants et pour les adultes.\nElle n’est pas encore sortie, et ils cherchent 15 personnes avec un téléphone Android pour l’essayer en premier.\nC’est ici : ${PAGE}`;
+  const PARTAGE = `As-salamou alaykoum,\nje viens de m’inscrire pour Boustane, le jardin des familles musulmanes : une application avec des dessins animés, des jeux, l’arabe et le Coran, sans publicité ni musique, pour les enfants et pour les adultes.\nElle n’est pas encore sortie. L’inscription est gratuite, et ceux qui s’inscrivent avant la sortie sont membres fondateurs.\nC’est ici : ${PAGE}`;
   const ATTENTE = 15000;
   const FORME = /^[^\s@,;<>()"]+@[^\s@,;<>()"]+\.[^\s@,;<>()".]{2,}$/;
 
@@ -128,7 +128,7 @@
       confirmer() {
         forme.hidden = true; merci.hidden = false;
         $('.merci-titre').textContent = 'C’est confirmé, merci.';
-        $('.merci-dit').textContent = 'Vous êtes sur la liste. Si vous avez demandé le test, le lien arrivera dès son ouverture. Et je vous écrirai à la sortie de Boustane.';
+        $('.merci-dit').textContent = 'Vous êtes sur la liste. Si vous avez demandé le test, je vous écrirai si une place se libère. Et je vous écrirai à la sortie de Boustane.';
         $('.merci-suite').hidden = true;
         $('.partage h3').textContent = 'Vous connaissez quelqu’un à qui cela plairait\u00a0?';
       },
