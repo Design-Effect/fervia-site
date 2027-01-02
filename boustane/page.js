@@ -173,6 +173,9 @@
     });
   }
 
+  /* Safari sur iPhone ne montre le bouton enfoncé (:active) que si la page écoute le doigt. */
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
   /* Le retour du lien de confirmation : https://fervia.be/boustane/?confirme=1 */
   if (new URLSearchParams(location.search).has('confirme')) {
     for (const c of cartes) c.confirmer();

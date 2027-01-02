@@ -593,3 +593,30 @@ input[type="email"]::placeholder { color: #59574e; }
   .accueil .case { min-height: 44px; margin-top: 6px; font-size: 15px; }
   .accueil .promesse { font-size: 14px; margin-top: 5px; }
 }
+
+/* Les boutons répondent (02/01/2027, demande d'AbduLlah). À la souris : le bouton se soulève, s'éclaire, et une lumière passe une fois sur
+   l'émail. Au doigt : il s'enfonce. Mouvement réduit : il s'éclaire seulement. */
+.bouton { position: relative; overflow: hidden; isolation: isolate; }
+.bouton, .choix span { transition: transform .18s cubic-bezier(.23,1,.32,1), filter .18s ease; }
+.bouton::before { content: ""; position: absolute; z-index: -1; top: 4%; bottom: 8%; left: 0; width: 38%; background: linear-gradient(105deg, #fff0 5%, #ffffff52 50%, #fff0 95%); transform: translateX(-110%); pointer-events: none; }
+.choix, .questions summary, .lien { -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) and (pointer: fine) {
+  .bouton:hover:not(:disabled) { transform: translateY(-3px); filter: brightness(1.13) drop-shadow(0 8px 7px #5c310e59); }
+  .bouton:hover:not(:disabled)::before { transform: translateX(310%); transition: transform .6s cubic-bezier(.23,1,.32,1); }
+  .film-lire:hover .bouton { transform: translate(-50%,-3px); filter: brightness(1.06) drop-shadow(0 8px 7px #5c310e59); }
+  .film-lire:hover .bouton::before { transform: translateX(310%); transition: transform .6s cubic-bezier(.23,1,.32,1); }
+  .choix:hover span { transform: translateY(-2px); filter: brightness(1.05) drop-shadow(0 6px 5px #5c310e4d); }
+  .case:hover span::before { border-color: var(--emeraude); }
+  .questions summary { transition: color .18s ease; }
+  .questions summary:hover { color: var(--emeraude); }
+  .questions details:not([open]) summary:hover::after { transform: translateY(3px) rotate(45deg); }
+  .lien:hover, .accord a:hover, .questions a:hover, .pied-liens a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+}
+.bouton:active:not(:disabled), .choix:active span { transform: translateY(2px) scale(.975); filter: brightness(.94) drop-shadow(0 1px 1px #5c310e66); transition-duration: .09s; }
+.film-lire:active .bouton { transform: translate(-50%,2px) scale(.975); filter: brightness(.96) drop-shadow(0 1px 1px #5c310e66); transition-duration: .09s; }
+@media (prefers-reduced-motion: reduce) {
+  .bouton::before { display: none; }
+  .bouton, .choix span { transition: filter .18s ease; }
+  .bouton:hover:not(:disabled), .bouton:active:not(:disabled), .choix:hover span, .choix:active span { transform: none; }
+  .film-lire:hover .bouton, .film-lire:active .bouton { transform: translateX(-50%); }
+}
